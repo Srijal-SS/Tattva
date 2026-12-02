@@ -21,7 +21,7 @@ export const lessons: Lesson[] = [
 
 **Fairness** — The person who arrived first gets served first. That's fair for everyone.
 
-⏱️ **Efficiency** — Lines actually move faster than crowds! When people push, everything slows down.
+**Efficiency** — Lines actually move faster than crowds! When people push, everything slows down.
 
 **Respect** — Standing in a queue shows respect for other people's time and space.
 
@@ -241,7 +241,7 @@ export const lessons: Lesson[] = [
     challenge:
       "For the next 3 days, time your showers and try to keep them under 5 minutes. Ask your family to fix any leaky taps.",
     points: 10,
-    badgeId: "badge-eco",
+    badgeId: "badge-life",
     published: true,
     sortOrder: 1,
     questions: [
@@ -368,7 +368,7 @@ export const lessons: Lesson[] = [
     challenge:
       "Check how many bins your home has. Help set up at least 2 separate bins — one for wet waste and one for dry waste.",
     points: 10,
-    badgeId: "badge-eco",
+    badgeId: "badge-civic",
     published: true,
     sortOrder: 2,
     questions: [
@@ -459,7 +459,7 @@ Even if someone offers to help you find your parents, **never leave the area wit
     challenge:
       "Make sure you know at least one parent's phone number by heart. Practice saying it out loud until you remember it.",
     points: 10,
-    badgeId: "badge-safety",
+    badgeId: "badge-life",
     published: true,
     sortOrder: 1,
     questions: [
@@ -588,7 +588,7 @@ Even if someone offers to help you find your parents, **never leave the area wit
     challenge:
       "Next time you cross a road, practice the 'look left, right, left' rule. Count how many people around you follow traffic rules.",
     points: 10,
-    badgeId: "badge-safety",
+    badgeId: "badge-civic",
     published: true,
     sortOrder: 2,
     questions: [
@@ -681,7 +681,7 @@ If the answer to most of these is YES, it's probably okay to share!
     challenge:
       "Check your most recent social media or chat messages. Did you share anything that should have stayed private? Think about what you'd change.",
     points: 10,
-    badgeId: "badge-digital",
+    badgeId: "badge-values",
     published: true,
     sortOrder: 1,
     questions: [
@@ -818,7 +818,7 @@ Understanding needs vs. wants helps you:
     challenge:
       "Make a list of 5 things you spent money on (or asked for) recently. Mark each as a NEED or a WANT. Were there any wants you could have skipped?",
     points: 10,
-    badgeId: "badge-money",
+    badgeId: "badge-life",
     published: true,
     sortOrder: 1,
     questions: [
@@ -908,7 +908,7 @@ Try: "I feel upset when my things are taken without asking."
     challenge:
       "Next time you disagree with someone, try using an 'I feel' statement instead of blaming. Notice how it changes the conversation.",
     points: 10,
-    badgeId: "badge-social",
+    badgeId: "badge-values",
     published: true,
     sortOrder: 1,
     questions: [
@@ -995,7 +995,7 @@ Treat others the way you'd want to be treated. If you were struggling, wouldn't 
     challenge:
       "This week, find one safe opportunity to help someone — a classmate, a family member, or a neighbor. Notice how it makes you feel.",
     points: 10,
-    badgeId: "badge-social",
+    badgeId: "badge-values",
     published: true,
     sortOrder: 2,
     questions: [
@@ -1091,7 +1091,34 @@ Some things about a festival are facts (when it falls), some are traditions (wha
 - Ask about the story behind the festival; most people love telling it.`,
     challenge: "Ask a friend or neighbour about a festival your family doesn't celebrate: what they eat, what they do and the story behind it.",
     points: 10,
+    badgeId: "badge-culture",
     published: true,
     sortOrder: 12,
+  },
+  {
+    id: "lesson-13",
+    categoryId: "cat-culture",
+    title: "One Season, Many Harvests",
+    slug: "one-season-many-harvests",
+    description: "In January, India celebrates the harvest under a dozen names. Does calling them all the same thing miss what matters?",
+    ageMin: 10,
+    ageMax: 14,
+    durationMinutes: 6,
+    mediaType: "text",
+    sourceName: "Utsav — Ministry of Tourism, Government of India",
+    sourceUrl: "https://utsav.gov.in/",
+    content: `Every January, communities across India mark the winter harvest and the lengthening days.
+
+### Different names, shared timing
+In Tamil Nadu, **Pongal** boils new rice in earthen pots. In Assam, **Magh Bihu** brings community feasts and *meji* bonfires. Across Gujarat, Maharashtra, Telangana and northern states, **Uttarayan** and **Makar Sankranti** bring kites, sesame-jaggery sweets and river dips.
+
+### Why naming each one matters
+- Sharing a season does not mean every tradition means the same thing.
+- Asking someone what their family does turns a single label into real curiosity.`,
+    challenge: "Ask one person from a different region or family background what mid-January festival (if any) they mark, and one food or custom that goes with it.",
+    points: 10,
+    badgeId: "badge-culture",
+    published: true,
+    sortOrder: 13,
   },
 ];

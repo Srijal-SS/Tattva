@@ -22,7 +22,7 @@ const navItems = [
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { state, getStreak } = useDemo();
+  const { isAdmin, state, getStreak } = useDemo();
   const [menuOpen, setMenuOpen] = useState(false);
   const [muted, setMuted] = useState(false);
   const reduce = useReducedMotion();
@@ -55,7 +55,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-40 bg-surface" style={{ viewTransitionName: "app-header" }}>
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
-          <Link href="/learn" className="flex items-center gap-2.5 font-display text-xl font-semibold">
+          <Link href="/" className="flex items-center gap-2.5 font-display text-xl font-semibold">
             <Image src="/logo.png" alt="" width={36} height={36} className="h-9 w-9" priority />
             Tattva
           </Link>
@@ -93,9 +93,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <Link href="/profile" aria-label={`Profile: ${state.profile.name}`} className="hidden lg:block">
               <Avatar id={state.profile.avatar} className="h-9 w-9" />
             </Link>
-            <Link href="/admin" className="hidden text-sm font-semibold text-text-secondary hover:text-ink xl:block">
-              Studio
-            </Link>
+            {isAdmin && (
+              <Link href="/admin" className="hidden text-sm font-semibold text-text-secondary hover:text-ink xl:block">
+                Studio
+              </Link>
+            )}
             <button
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
@@ -129,9 +131,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               <button type="button" onClick={() => setMuted(!sounds.toggleMute())} className="text-text-secondary">
                 {muted ? "Turn sounds on" : "Turn sounds off"}
               </button>
-              <Link href="/admin" onClick={() => setMenuOpen(false)} className="text-text-secondary">
-                Studio
-              </Link>
+              {isAdmin && (
+                <Link href="/admin" onClick={() => setMenuOpen(false)} className="text-text-secondary">
+                  Studio
+                </Link>
+              )}
             </div>
           </motion.div>
         )}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useDemo } from "@/lib/demo-context";
 
 const links = [
   { href: "/admin", label: "Lessons", long: "Lessons" },
@@ -14,6 +15,27 @@ const links = [
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { ready, isDemo, isAdmin } = useDemo();
+
+  if (ready && !isDemo && !isAdmin) {
+    return (
+      <div className="mx-auto flex min-h-screen max-w-lg flex-col items-center justify-center px-4 text-center">
+        <Image src="/logo.png" alt="" width={44} height={44} />
+        <h1 className="mt-5 text-3xl font-semibold">Studio is for authors</h1>
+        <p className="mt-2 text-text-secondary">
+          This account doesn&apos;t have Studio editing access. You can still play every published lesson in the app.
+        </p>
+        <Link
+          href="/learn"
+          className="mt-7 inline-flex items-center gap-2 rounded-2xl bg-primary px-6 py-3.5 font-semibold text-text-inverse hover:bg-primary-dark"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden />
+          Back to lessons
+        </Link>
+      </div>
+    );
+  }
+
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-40 border-b border-line bg-surface">

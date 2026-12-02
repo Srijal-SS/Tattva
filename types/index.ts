@@ -255,4 +255,6 @@ export interface Scenario {
   /** Culture lessons label every claim so children can tell knowing from believing. */
   claims?: { kind: "fact" | "interpretation" | "tradition" | "belief"; text: string }[];
   sources?: { name: string; url: string }[];
+  /** Optional curated video/media supporting the principle (never replaces the scenario). */
+  video?: { title: string; url: string; source: string; ageNote: string; why?: string };
 }

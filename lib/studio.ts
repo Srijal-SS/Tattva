@@ -20,6 +20,11 @@ export interface Draft {
   challenge: string;
   claims: { kind: ClaimKind; text: string }[];
   sources: { name: string; url: string }[];
+  videoTitle: string;
+  videoUrl: string;
+  videoSource: string;
+  videoAgeNote: string;
+  videoWhy: string;
 }
 
 export const emptyDraft = (categoryId: string): Draft => ({
@@ -39,6 +44,11 @@ export const emptyDraft = (categoryId: string): Draft => ({
   challenge: "",
   claims: [],
   sources: [],
+  videoTitle: "",
+  videoUrl: "",
+  videoSource: "",
+  videoAgeNote: "Ages 10–14",
+  videoWhy: "",
 });
 
 export const draftFrom = ({ lesson, scenario }: AuthoredLesson): Draft => ({
@@ -58,6 +68,11 @@ export const draftFrom = ({ lesson, scenario }: AuthoredLesson): Draft => ({
   challenge: lesson.challenge,
   claims: scenario.claims ?? [],
   sources: scenario.sources ?? [],
+  videoTitle: scenario.video?.title ?? "",
+  videoUrl: scenario.video?.url ?? "",
+  videoSource: scenario.video?.source ?? "",
+  videoAgeNote: scenario.video?.ageNote ?? "Ages 10–14",
+  videoWhy: scenario.video?.why ?? "",
 });
 
 const filled = (s: string) => s.trim().length > 0;
@@ -84,6 +99,12 @@ export function checkDraft(d: Draft, isCulture: boolean): Check[] {
     { label: "Has a real-world challenge", ok: filled(d.challenge) },
     { label: "Every source has a name and a web link", ok: d.sources.every((s) => filled(s.name) && /^https?:\/\/\S+\.\S+/.test(s.url.trim())) },
   ];
+  if (filled(d.videoTitle) || filled(d.videoUrl) || filled(d.videoSource) || filled(d.videoWhy)) {
+    checks.push({
+      label: "Curated watch has title, web link, source and age note",
+      ok: filled(d.videoTitle) && /^https?:\/\/\S+\.\S+/.test(d.videoUrl.trim()) && filled(d.videoSource) && filled(d.videoAgeNote),
+    });
+  }
   if (isCulture) {
     checks.push(
       { label: "Culture: every claim is labelled", ok: d.claims.length > 0 && d.claims.every((c) => filled(c.text)) },
@@ -113,6 +134,16 @@ export function toAuthored(d: Draft, id: string, published: boolean): AuthoredLe
     reflection: trim(d.reflection),
     ...(d.claims.some((c) => filled(c.text)) && { claims: d.claims.filter((c) => filled(c.text)).map((c) => ({ kind: c.kind, text: trim(c.text) })) }),
     ...(d.sources.length > 0 && { sources: d.sources.map((s) => ({ name: trim(s.name), url: trim(s.url) })) }),
+    ...(filled(d.videoTitle) &&
+      filled(d.videoUrl) && {
+        video: {
+          title: trim(d.videoTitle),
+          url: trim(d.videoUrl),
+          source: trim(d.videoSource),
+          ageNote: trim(d.videoAgeNote) || "Ages 10–14",
+          ...(filled(d.videoWhy) && { why: trim(d.videoWhy) }),
+        },
+      }),
   };
   return {
     scenario,

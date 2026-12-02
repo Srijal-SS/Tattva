@@ -6,6 +6,8 @@ import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { HeroTicket } from "@/components/landing/hero-ticket";
 import { MomentsRow } from "@/components/landing/moments-row";
+import { Avatar } from "@/components/ui/avatar";
+import { useDemo } from "@/lib/demo-context";
 import { lessons } from "@/lib/data/seed-lessons";
 import { scenarios } from "@/lib/data/seed-scenarios";
 import credits from "@/public/world/credits.json";
@@ -17,7 +19,7 @@ const menu: { theme: string; ids: string[] }[] = [
   { theme: "Civic Sense", ids: ["lesson-1", "lesson-2", "lesson-6"] },
   { theme: "Values", ids: ["lesson-7", "lesson-9", "lesson-10"] },
   { theme: "Life Skills", ids: ["lesson-8", "lesson-5", "lesson-3"] },
-  { theme: "Culture", ids: ["lesson-11", "lesson-12"] },
+  { theme: "Culture", ids: ["lesson-11", "lesson-12", "lesson-13"] },
 ];
 
 const facts = [
@@ -49,6 +51,10 @@ const scallopTop = {
 } as const;
 
 export default function LandingPage() {
+  const { isDemo, ready, state } = useDemo();
+  const signedIn = ready && !isDemo;
+  const appHref = state.profile.onboardingComplete ? "/learn" : "/onboarding";
+
   return (
     <div className="bg-chakra-deep">
       <main className="bg-paper">
@@ -64,17 +70,36 @@ export default function LandingPage() {
               <a href="#lessons" className="hover:text-paper">Lessons</a>
               <a href="#parents" className="hover:text-paper">For parents</a>
             </nav>
-            <div className="flex items-center gap-5">
-              <Link href="/login" className="hidden text-[15px] font-semibold hover:text-paper sm:block">
-                Log in
-              </Link>
-              <Link
-                href="/signup"
-                className="rounded-sm bg-primary px-5 py-2.5 text-[15px] font-bold text-text-inverse transition-colors hover:bg-primary-light"
-              >
-                Start free
-              </Link>
-            </div>
+            {signedIn ? (
+              <div className="flex items-center gap-4">
+                <Link
+                  href={appHref}
+                  className="rounded-sm bg-primary px-5 py-2.5 text-[15px] font-bold text-text-inverse transition-colors hover:bg-primary-light"
+                >
+                  Back to lessons
+                </Link>
+                <Link
+                  href="/profile"
+                  aria-label={`Profile: ${state.profile.name}`}
+                  className="inline-flex items-center gap-2.5 text-[15px] font-semibold text-paper transition-opacity hover:opacity-90"
+                >
+                  <Avatar id={state.profile.avatar} className="h-9 w-9" />
+                  <span className="hidden sm:inline">{state.profile.name}</span>
+                </Link>
+              </div>
+            ) : (
+              <div className="flex items-center gap-5">
+                <Link href="/login" className="hidden text-[15px] font-semibold hover:text-paper sm:block">
+                  Log in
+                </Link>
+                <Link
+                  href="/signup"
+                  className="rounded-sm bg-primary px-5 py-2.5 text-[15px] font-bold text-text-inverse transition-colors hover:bg-primary-light"
+                >
+                  Start free
+                </Link>
+              </div>
+            )}
           </header>
           <div className="relative z-10 mx-auto max-w-[80rem] px-3 pt-16 sm:px-10 sm:pt-24 -mb-56">
             <HeroTicket />
@@ -179,7 +204,7 @@ export default function LandingPage() {
               </div>
             </Rise>
 
-            <div className="flex flex-col gap-12 px-3 sm:px-0 lg:col-span-5 lg:col-start-8 lg:pt-24">
+            <div className="flex flex-col gap-12 px-5 sm:px-0 lg:col-span-5 lg:col-start-8 lg:pt-24">
               <Rise delay={0.1}>
                 <p className="font-display text-[clamp(1.5rem,2.2vw,2rem)] leading-snug">
                   Culture is the theme we build most slowly, on purpose.
@@ -284,8 +309,8 @@ export default function LandingPage() {
                   Play the queue lesson
                   <ArrowRight className="h-5 w-5" aria-hidden />
                 </Link>
-                <Link href="/signup" className="mt-4 inline-block font-semibold text-primary underline underline-offset-4">
-                  Or create a free account
+                <Link href={signedIn ? appHref : "/signup"} className="mt-4 inline-block font-semibold text-primary underline underline-offset-4">
+                  {signedIn ? "Back to your lessons" : "Or create a free account"}
                 </Link>
               </div>
             </Rise>
@@ -309,7 +334,7 @@ export default function LandingPage() {
                 <li><Link href="/explore" className="hover:text-primary">Explore lessons</Link></li>
                 <li><Link href="/challenges" className="hover:text-primary">Challenges</Link></li>
                 <li><Link href="/parents" className="hover:text-primary">For parents</Link></li>
-                <li><Link href="/login" className="hover:text-primary">Log in</Link></li>
+                <li><Link href={signedIn ? "/profile" : "/login"} className="hover:text-primary">{signedIn ? "Profile" : "Log in"}</Link></li>
               </ul>
               <figure className="w-16 shrink-0 rotate-3 bg-white p-1.5 sm:w-[88px]">
                 <Image

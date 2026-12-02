@@ -1,8 +1,8 @@
 @AGENTS.md
 
-# Tattva — working notes for Claude
+# Tattva — agent working notes
 
-Living file. Update it when a convention, command or architectural fact changes.
+Living file for any AI agent working in this repo. Update it when a convention, command or architectural fact changes.
 Companion docs: [DESIGN.md](DESIGN.md) (look & motion), [FEATURES.md](FEATURES.md) (scope & status), [SKILLS.md](SKILLS.md) (which tool/skill/library for what, content rules).
 
 ## What Tattva is
@@ -13,12 +13,12 @@ Child = user. Parent = (hypothesised) paying customer. We teach *how to reason*,
 ## Stack
 - Next.js 16.3 (App Router) — read `node_modules/next/dist/docs/` before using any Next API; it differs from older versions.
 - React 19, TypeScript, Tailwind v4 (tokens in `app/globals.css` via `@theme`), framer-motion, lucide-react.
-- Supabase packages are installed but **not wired**. All state lives in `lib/demo-context.tsx` (React context persisted to `localStorage`).
+- Supabase Auth + Postgres (`lib/supabase/*`, `proxy.ts`, `app/auth/callback/route.ts`) are wired behind `lib/demo-context.tsx`. Signed-in users persist to Supabase; unauthenticated visitors fall back seamlessly to demo mode (`localStorage`).
 
 ## Layout
-- `app/page.tsx` landing · `app/login`, `app/signup`, `app/onboarding`
+- `app/page.tsx` landing · `app/login`, `app/signup`, `app/reset-password`, `app/onboarding`, `app/auth/callback`
 - `app/(app)/` signed-in shell: `learn`, `explore`, `lesson/[id]`, `challenges`, `progress`, `profile`, `parents`
-- `app/admin/` Studio: lesson list; `app/admin/write` scenario editor (rules in `lib/studio.ts`); `app/admin/insights` usage (`lib/insights.ts`)
+- `app/admin/` Studio (admin role when signed in, open in demo): lesson list; `app/admin/write` scenario editor (`lib/studio.ts`); `app/admin/insights` usage (`lib/insights.ts`)
 - `lib/data/seed-*.ts` seed content · `types/index.ts` all shared types · `lib/audio.ts` UI sounds · `lib/utils.ts` `cn`, ids, slugs
 
 ## Commands

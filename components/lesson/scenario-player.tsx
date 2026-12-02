@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ChevronDown, Lock, MapPin, Volume2, VolumeX } from "lucide-react";
+import { ArrowRight, ChevronDown, ExternalLink, Lock, MapPin, Play, Volume2, VolumeX } from "lucide-react";
 import { sounds } from "@/lib/audio";
 import { cn } from "@/lib/utils";
 import type { Scenario } from "@/types";
@@ -379,6 +379,7 @@ export function ScenarioPlayer({ scenario, fullNote, onFinish }: Props) {
                 ))}
               </p>
             )}
+            {scenario.video && <CuratedWatch video={scenario.video} />}
             {fullNote && (
             <button
               type="button"
@@ -453,5 +454,80 @@ function NextButton({ onClick, children }: { onClick: () => void; children: Reac
       {children}
       <ArrowRight className="h-5 w-5" aria-hidden />
     </button>
+  );
+}
+
+function youtubeEmbedUrl(raw: string): string | null {
+  try {
+    const u = new URL(raw);
+    let id: string | null = null;
+    if (u.hostname.includes("youtu.be")) {
+      id = u.pathname.slice(1).split("/")[0] || null;
+    } else if (u.hostname.includes("youtube.com")) {
+      id = u.searchParams.get("v") || (u.pathname.startsWith("/embed/") ? u.pathname.split("/")[2] : null);
+    }
+    return id && /^[\w-]{6,}$/.test(id) ? `https://www.youtube-nocookie.com/embed/${id}?rel=0` : null;
+  } catch {
+    return null;
+  }
+}
+
+function CuratedWatch({ video }: { video: NonNullable<Scenario["video"]> }) {
+  const [open, setOpen] = useState(false);
+  const embed = youtubeEmbedUrl(video.url);
+
+  return (
+    <aside aria-label="Curated resource" className="mt-6 rounded-2xl border border-line bg-surface p-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <p className="text-sm font-bold text-civic">Curated watch · {video.source}</p>
+        <span className="text-sm font-semibold text-text-secondary">{video.ageNote}</span>
+      </div>
+      <h3 className="mt-1.5 font-display text-xl font-semibold leading-snug">{video.title}</h3>
+      {video.why && <p className="mt-1.5 text-base leading-relaxed text-text-secondary">{video.why}</p>}
+
+      {embed ? (
+        open ? (
+          <div className="mt-4 aspect-video w-full overflow-hidden rounded-xl bg-paper-deep">
+            <iframe
+              src={embed}
+              title={video.title}
+              className="h-full w-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+        ) : (
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              className="inline-flex items-center gap-2 rounded-xl bg-civic px-4 py-2.5 text-sm font-semibold text-text-inverse transition-opacity hover:opacity-90"
+            >
+              <Play className="h-4 w-4" aria-hidden />
+              Play video
+            </button>
+            <a
+              href={video.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4"
+            >
+              Open on {video.source}
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+            </a>
+          </div>
+        )
+      ) : (
+        <a
+          href={video.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-4 inline-flex items-center gap-2 rounded-xl border border-line bg-paper px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-primary/50 hover:text-primary"
+        >
+          Explore on {video.source}
+          <ExternalLink className="h-4 w-4" aria-hidden />
+        </a>
+      )}
+    </aside>
   );
 }

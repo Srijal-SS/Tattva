@@ -64,7 +64,7 @@ Motion explains, it never decorates.
 - Not used, on purpose: three.js (heavy, and 3D doesn't fit a paper field journal), anime.js and Lenis (framer-motion and native scrolling already cover it).
 
 ## Components
-Shipped: `components/lesson/scenario-player.tsx` (step rail, read-aloud, choice buttons with A/B/C marks, ripple list, other-outcomes disclosure, perspective quotes, principle panel, private reflection).
+Shipped: `components/lesson/scenario-player.tsx` (step rail, read-aloud, choice buttons with A/B/C marks, ripple list, other-outcomes disclosure, perspective quotes, principle panel, claims/sources, curated watch block, private reflection).
 Shipped: `components/lesson/lesson-complete.tsx` (seal with logo, points + breakdown, big-idea pull quote, badge row, tear-off ChallengeTicket with notched mask and a "Done" ink stamp, "Up next" card linking to the next unfinished lesson).
 To build: ClaimLabel (fact / interpretation / tradition / belief) · SourceNote · JourneyMap · ParentInsightCard
 

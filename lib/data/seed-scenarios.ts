@@ -52,6 +52,9 @@ export const scenarios: Record<string, Scenario> = {
       title: "A line is a promise everyone makes to everyone else.",
       body: "It only works if people keep it, and if someone speaks up, calmly, when it's broken. Fairness usually isn't about rules from above. It's ordinary people choosing to hold the line.",
     },
+    sources: [
+      { name: "NCERT: Education for Values in Schools", url: "https://ncert.nic.in/" },
+    ],
     reflection: "Think of a time someone cut ahead of you, in any kind of line. How did it feel, and what would you do now?",
   },
 
@@ -103,6 +106,17 @@ export const scenarios: Record<string, Scenario> = {
     principle: {
       title: "Online, you're never sharing with just one group.",
       body: "Anything you forward can travel further than you planned and last longer than the joke. Before sharing something about another person, ask: would they be okay with this reaching everyone?",
+    },
+    sources: [
+      { name: "CIET–NCERT: Cyber Safety & Security", url: "https://ciet.ncert.gov.in/" },
+      { name: "Cyber Swachhta Kendra (CERT-In)", url: "https://www.csk.gov.in/" },
+    ],
+    video: {
+      title: "Be Safe in Cyber World — CIET–NCERT Student Modules",
+      url: "https://ciet.ncert.gov.in/",
+      source: "CIET–NCERT",
+      ageNote: "Ages 10–14",
+      why: "Short student guides on digital footprints, forwarding photos and online respect.",
     },
     reflection: "Is there anything you've posted or forwarded that you'd think twice about now? What made you notice?",
   },
@@ -156,6 +170,16 @@ export const scenarios: Record<string, Scenario> = {
       title: "Needs first, then wants, with a pause in between.",
       body: "Wanting things isn't wrong. The skill is noticing the difference, covering what you need, and giving a want one day before buying. Urgency (\"today only!\") is usually someone else's plan for your money.",
     },
+    sources: [
+      { name: "RBI Financial Education for School Children", url: "https://www.rbi.org.in/financialeducation/Home.aspx" },
+    ],
+    video: {
+      title: "Raju and the Money Tree — RBI Financial Literacy Series",
+      url: "https://www.rbi.org.in/financialeducation/Home.aspx",
+      source: "Reserve Bank of India",
+      ageNote: "Ages 10–14",
+      why: "Story guide from the RBI on earning, saving and separating what you need from what you want.",
+    },
     reflection: "What's something you really wanted that you're glad you didn't buy, or glad you did?",
   },
 
@@ -208,6 +232,9 @@ export const scenarios: Record<string, Scenario> = {
       title: "Disagreement isn't the problem. How you disagree is.",
       body: "A good disagreement makes the idea better. It needs everyone to be heard, including the people who go quiet, and for the goal to shift from winning to finding what works.",
     },
+    sources: [
+      { name: "NCERT: Education for Values in Schools", url: "https://ncert.nic.in/" },
+    ],
     reflection: "Think about the last argument you had with a friend or sibling. Who stopped talking first, and why?",
   },
 
@@ -260,6 +287,9 @@ export const scenarios: Record<string, Scenario> = {
       title: "A shared place stays nice only if everyone treats it as a little bit theirs.",
       body: "\"Someone else will clean it\" is true right up until everyone says it. Public places belong to all of us, so keeping them clean is everyone's small job, not just the sweeper's.",
     },
+    sources: [
+      { name: "Swachh Bharat Mission (Urban)", url: "https://sbmurban.org/" },
+    ],
     reflection: "Is there a public place near you that's always dirty? Who do you think could change that, and how?",
   },
 
@@ -312,6 +342,9 @@ export const scenarios: Record<string, Scenario> = {
       title: "Water you waste is water someone else doesn't get.",
       body: "In a shared tank, a shared city or a shared river, every tap is connected. Small habits, like turning off a tap, add up across a family, a building and a city.",
     },
+    sources: [
+      { name: "Ministry of Jal Shakti — Water Conservation", url: "https://jalshakti-dowr.gov.in/" },
+    ],
     reflection: "Where does the water in your home come from, and has it ever run out? What would you do differently if it did?",
   },
 
@@ -364,6 +397,9 @@ export const scenarios: Record<string, Scenario> = {
       title: "Rubbish only becomes useful again if it's separated where it starts.",
       body: "Once wet and dry waste are mixed, most of it can't be saved. Sorting at home takes a minute and decides whether waste becomes compost and recycling or a landfill.",
     },
+    sources: [
+      { name: "Swachh Bharat Mission (Urban) — Waste Segregation", url: "https://sbmurban.org/" },
+    ],
     reflection: "Look at what your family threw away today. How much of it could have been compost or recycled?",
   },
 
@@ -416,6 +452,10 @@ export const scenarios: Record<string, Scenario> = {
       title: "When you're lost, stay put, choose who you ask, and know one number by heart.",
       body: "Your family will come back to where they last saw you. Safe helpers are people in uniform, shopkeepers at their counters, or parents with children. You choose them; don't go off with someone who chose you.",
     },
+    sources: [
+      { name: "Childline India (1098)", url: "https://www.childlineindia.org/" },
+      { name: "NCPCR: School Safety Guidelines", url: "https://ncpcr.gov.in/" },
+    ],
     reflection: "Do you know a parent's phone number by heart right now? Where would you go first if you were lost in your town?",
   },
 
@@ -468,6 +508,10 @@ export const scenarios: Record<string, Scenario> = {
       title: "On the road, a minute saved is never worth the risk.",
       body: "Roads only work when people do the predictable thing: cross at crossings, follow signals, look right, left and right again. Even when others are careless, your safe choice protects you and them.",
     },
+    sources: [
+      { name: "Ministry of Road Transport & Highways", url: "https://morth.nic.in/" },
+      { name: "NCERT: Health and Physical Education", url: "https://ncert.nic.in/" },
+    ],
     reflection: "Think of the road you cross most often. Where is the safest place to cross it, and do you always use it?",
   },
 
@@ -520,6 +564,9 @@ export const scenarios: Record<string, Scenario> = {
       title: "Helping starts with noticing, and with asking instead of assuming.",
       body: "Most people who need support won't ask for it. You can notice, offer, and then respect their answer. Helping well means doing it with someone, not to them.",
     },
+    sources: [
+      { name: "Childline India (1098)", url: "https://www.childlineindia.org/" },
+    ],
     reflection: "Have you ever been the new person somewhere? What did someone do, or not do, that you still remember?",
   },
 
@@ -644,5 +691,67 @@ export const scenarios: Record<string, Scenario> = {
       { name: "Kerala Tourism: Onam", url: "https://www.keralatourism.org/onam/" },
     ],
     reflection: "Which festival that your family doesn't celebrate would you like to understand better? Who could you ask about it?",
+  },
+
+  "lesson-13": {
+    lessonId: "lesson-13",
+    setting: "January · school bulletin board, Hyderabad",
+    setup: [
+      "Your class is decorating the hallway board for the mid-January break. Half the class calls it \"Sankranti, the kite festival\" and starts cutting paper kites.",
+      "Meenakshi says her family in Madurai calls it Pongal and boils rice outdoors, and Bhrigu says in Assam they light a bamboo meji bonfire for Magh Bihu. Someone groans: \"Just write Makar Sankranti — they're all the same thing.\"",
+    ],
+    prompt: "What do you put on the board?",
+    choices: [
+      {
+        id: "a",
+        text: "Put only \"Makar Sankranti\" in big letters. It's simpler and most kids know it.",
+        outcome:
+          "The board goes up fast and looks neat. When other classes walk past, Meenakshi and Bhrigu quietly step back and don't add their drawings.",
+        ripples: [
+          { who: "Meenakshi and Bhrigu", effect: "See their home traditions treated as footnotes" },
+          { who: "The rest of the school", effect: "Thinks India celebrates mid-January in only one way" },
+        ],
+      },
+      {
+        id: "b",
+        text: "Divide the board into sections so Sankranti, Pongal and Magh Bihu each get their name and story.",
+        outcome:
+          "It takes an extra recess to sketch the sugarcane pot, the kites and the meji hut. Kids from other sections stop to read what their classmates actually do at home.",
+        ripples: [
+          { who: "Your classmates", effect: "Find out two celebrations they had only heard the names of" },
+          { who: "You", effect: "Spend an extra twenty minutes making space for everyone" },
+        ],
+      },
+      {
+        id: "c",
+        text: "Ask everyone in class what (if anything) their family marks in January, and leave a corner blank for others too.",
+        outcome:
+          "Turns out Farhan's family doesn't celebrate a harvest festival in January, while Harpreet brings up Lohri on the 13th. The board ends up with four names and one shared question: \"What grows where you're from?\"",
+        ripples: [
+          { who: "Harpreet", effect: "Adds Lohri before the board is even finished" },
+          { who: "Farhan", effect: "Doesn't feel left out of a festival everyone assumed was universal" },
+        ],
+      },
+    ],
+    perspectives: [
+      { who: "Bhrigu, whose family is from Jorhat", view: "\"If you call Magh Bihu 'just Makar Sankranti', nobody hears about the meji or why it matters after our harvest.\"" },
+      { who: "A Telangana farmer at the school gate market", view: "\"Same sun, same new crop — in the village we thank the soil and the cattle before anyone flies a kite.\"" },
+      { who: "Your art teacher", view: "\"One big title is tidy. Four small stories take longer, and people actually stop to read them.\"" },
+    ],
+    principle: {
+      title: "Same season, different stories — and each one deserves its own name.",
+      body: "Across India, mid-January marks winter's end and the harvest in many ways. Noticing what is shared without erasing what is different lets everyone see themselves on the wall.",
+    },
+    claims: [
+      { kind: "fact", text: "Lohri, Makar Sankranti, Pongal and Magh Bihu all fall around mid-January each year." },
+      { kind: "tradition", text: "Families in Tamil Nadu boil sweet pongal in pots, families in Assam gather around meji bonfires for Magh Bihu, and families in Gujarat and Telangana fly kites during Uttarayan and Sankranti." },
+      { kind: "interpretation", text: "Historians and folklorists link these mid-January festivals to seasonal harvest cycles and the sun's apparent northward movement (Uttarayan)." },
+      { kind: "belief", text: "Many traditions treat mid-January as an auspicious turning of the sun, or a time to offer thanks to the sun, cattle and earth." },
+    ],
+    sources: [
+      { name: "Utsav — Ministry of Tourism, Government of India", url: "https://utsav.gov.in/" },
+      { name: "PIB India: Harvest Festivals", url: "https://pib.gov.in/" },
+    ],
+    reflection: "What tradition does your family mark differently from a neighbour's, even at the same time of year?",
   },
 };

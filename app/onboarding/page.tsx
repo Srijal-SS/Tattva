@@ -17,6 +17,18 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const STEPS = ["About you", "Your picture", "Your themes"];
 
 export default function OnboardingPage() {
+  const { ready, state } = useDemo();
+  if (!ready) {
+    return (
+      <div className="flex min-h-screen items-center justify-center text-text-secondary">
+        Setting up your notebook…
+      </div>
+    );
+  }
+  return <OnboardingForm key={state.profile.userId} />;
+}
+
+function OnboardingForm() {
   const router = useRouter();
   const reduce = useReducedMotion();
   const { state, updateProfile } = useDemo();
@@ -37,22 +49,25 @@ export default function OnboardingPage() {
     setInterests((prev) => (prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug]));
   };
 
-  const next = () => {
+  const next = async () => {
     if (!canGo) return;
     sounds.playClick();
     if (step < 2) return setStep(step + 1);
     sounds.playCelebration();
     setFinishing(true);
-    updateProfile({
-      name: name.trim(),
-      age,
-      avatar,
-      interests,
-      // The welcome bonus is given once, not every time the steps are revisited from Profile.
-      points: state.profile.points + (state.profile.onboardingComplete ? 0 : 25),
-      onboardingComplete: true,
-    });
-    setTimeout(() => router.push("/learn"), 900);
+    await Promise.all([
+      updateProfile({
+        name: name.trim(),
+        age,
+        avatar,
+        interests,
+        // The welcome bonus is given once, not every time the steps are revisited from Profile.
+        points: state.profile.points + (state.profile.onboardingComplete ? 0 : 25),
+        onboardingComplete: true,
+      }),
+      new Promise((resolve) => setTimeout(resolve, 750)),
+    ]);
+    router.push("/learn");
   };
 
   return (
@@ -85,14 +100,23 @@ export default function OnboardingPage() {
           >
             {step === 0 && (
               <>
-                <h1 className="text-3xl font-semibold">What should we call you?</h1>
-                <p className="mt-2 text-text-secondary">Your first name is enough. It stays on this device.</p>
+                {!state.profile.onboardingComplete && state.profile.name.trim() ? (
+                  <>
+                    <h1 className="text-3xl font-semibold">Welcome, {state.profile.name.trim()}</h1>
+                    <p className="mt-2 text-text-secondary">Confirm your name and pick your age to get started.</p>
+                  </>
+                ) : (
+                  <>
+                    <h1 className="text-3xl font-semibold">What should we call you?</h1>
+                    <p className="mt-2 text-text-secondary">Your first name is enough.</p>
+                  </>
+                )}
                 <label htmlFor="name" className="mt-7 block font-semibold">
                   First name
                 </label>
                 <input
                   id="name"
-                  autoFocus
+                  autoFocus={!state.profile.name.trim()}
                   autoComplete="given-name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -106,6 +130,7 @@ export default function OnboardingPage() {
                   type="range"
                   min={10}
                   max={14}
+                  autoFocus={Boolean(!state.profile.onboardingComplete && state.profile.name.trim())}
                   value={age}
                   onChange={(e) => setAge(Number(e.target.value))}
                   className="mt-3 w-full accent-primary"

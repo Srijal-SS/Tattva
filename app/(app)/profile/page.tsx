@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ChevronRight, LogOut, RotateCcw } from "lucide-react";
 import { useDemo } from "@/lib/demo-context";
 import { categories } from "@/lib/data/seed-categories";
@@ -9,13 +10,19 @@ import { Avatar } from "@/components/ui/avatar";
 import { ThemeIcon } from "@/components/ui/theme-icon";
 
 export default function ProfilePage() {
-  const { state, getCompletedLessonCount, resetDemo, getStreak } = useDemo();
+  const router = useRouter();
+  const { isDemo, userEmail, state, getCompletedLessonCount, resetDemo, signOut, getStreak } = useDemo();
   const profile = state.profile;
   const interests = categories.filter((c) => profile.interests.includes(c.slug));
   const earned = badges.filter((b) => state.earnedBadges.some((ub) => ub.badgeId === b.id));
 
   const reset = () => {
     if (window.confirm("Start the demo over? Your progress, points and notes in this browser will be cleared.")) resetDemo();
+  };
+
+  const handleSignOut = async () => {
+    await signOut();
+    router.push("/login");
   };
 
   return (
@@ -27,6 +34,9 @@ export default function ProfilePage() {
           <p className="mt-1 text-text-secondary">
             Age {profile.age} · {profile.points} points · {getCompletedLessonCount()} lessons · {getStreak()}-day streak
           </p>
+          {!isDemo && userEmail && (
+            <p className="mt-1 text-sm text-text-tertiary">Signed in as {userEmail}</p>
+          )}
         </div>
       </div>
 
@@ -95,17 +105,26 @@ export default function ProfilePage() {
           </span>
           <ChevronRight className="h-5 w-5 text-text-tertiary" aria-hidden />
         </Link>
-        <button type="button" onClick={reset} className="flex w-full items-center gap-4 px-5 py-4 text-left hover:bg-paper-deep">
-          <RotateCcw className="h-5 w-5 text-text-tertiary" aria-hidden />
-          <span className="flex-1">
-            <span className="block font-semibold">Start the demo over</span>
-            <span className="block text-sm text-text-secondary">Progress is kept only in this browser</span>
-          </span>
-        </button>
-        <Link href="/login" className="flex items-center gap-4 px-5 py-4 font-semibold text-accent-red hover:bg-paper-deep">
-          <LogOut className="h-5 w-5" aria-hidden />
-          Log out
-        </Link>
+        {isDemo && (
+          <button type="button" onClick={reset} className="flex w-full items-center gap-4 px-5 py-4 text-left hover:bg-paper-deep">
+            <RotateCcw className="h-5 w-5 text-text-tertiary" aria-hidden />
+            <span className="flex-1">
+              <span className="block font-semibold">Start the demo over</span>
+              <span className="block text-sm text-text-secondary">Progress is kept only in this browser</span>
+            </span>
+          </button>
+        )}
+        {isDemo ? (
+          <Link href="/login" className="flex items-center gap-4 px-5 py-4 font-semibold text-primary hover:bg-paper-deep">
+            <LogOut className="h-5 w-5" aria-hidden />
+            Log in or create an account
+          </Link>
+        ) : (
+          <button type="button" onClick={handleSignOut} className="flex w-full items-center gap-4 px-5 py-4 text-left font-semibold text-accent-red hover:bg-paper-deep">
+            <LogOut className="h-5 w-5" aria-hidden />
+            Log out
+          </button>
+        )}
       </section>
     </div>
   );

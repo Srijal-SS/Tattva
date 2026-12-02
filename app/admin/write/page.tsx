@@ -246,8 +246,8 @@ function Editor({ initial }: { initial: Draft }) {
 
           <Section
             n={6}
-            title="Claims and sources"
-            hint={isCulture ? "Required for Culture: label every claim and say where it comes from." : "Optional for this theme. Add them when the lesson states facts."}
+            title="Claims, sources and curated watch"
+            hint={isCulture ? "Required for Culture: label every claim and say where it comes from." : "Add sources for any facts. Curated watch is optional."}
           >
             {d.claims.map((c, i) => (
               <div key={i} className="flex items-start gap-2">
@@ -296,6 +296,27 @@ function Editor({ initial }: { initial: Draft }) {
               </div>
             ))}
             <AddButton onClick={() => set("sources", [...d.sources, { name: "", url: "" }])}>Add a source</AddButton>
+
+            <div className="border-t border-line pt-5 space-y-4">
+              <p className="font-semibold">Curated watch (optional)</p>
+              <Field label="Title" hint="Supports the principle — never replaces the scenario.">
+                <input className={input} value={d.videoTitle} onChange={(e) => set("videoTitle", e.target.value)} />
+              </Field>
+              <Field label="Link (YouTube or trusted portal)">
+                <input className={input} type="url" placeholder="https://" value={d.videoUrl} onChange={(e) => set("videoUrl", e.target.value)} />
+              </Field>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field label="Creator / source">
+                  <input className={input} placeholder="e.g. Kids Pharmer" value={d.videoSource} onChange={(e) => set("videoSource", e.target.value)} />
+                </Field>
+                <Field label="Age fit note">
+                  <input className={input} placeholder="Ages 10–14" value={d.videoAgeNote} onChange={(e) => set("videoAgeNote", e.target.value)} />
+                </Field>
+              </div>
+              <Field label="Why it fits (one line)">
+                <input className={input} value={d.videoWhy} onChange={(e) => set("videoWhy", e.target.value)} />
+              </Field>
+            </div>
           </Section>
         </form>
 
