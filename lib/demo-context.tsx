@@ -151,7 +151,6 @@ function defaultDemoState(): DemoState {
     lessonProgress: DEFAULT_PROGRESS,
     challengeProgress: DEFAULT_CHALLENGE_PROGRESS,
     earnedBadges: DEFAULT_BADGES,
-    dailyActivity: [],
     authored: [],
     events: DEFAULT_EVENTS,
   };
@@ -387,7 +386,6 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
         lessonProgress,
         challengeProgress,
         earnedBadges,
-        dailyActivity: [],
         authored: mine,
         events,
       };
@@ -865,7 +863,6 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
       lessonProgress: DEFAULT_PROGRESS,
       challengeProgress: DEFAULT_CHALLENGE_PROGRESS,
       earnedBadges: DEFAULT_BADGES,
-      dailyActivity: [],
       authored: prev.authored,
       events: DEFAULT_EVENTS,
     }));

@@ -117,33 +117,13 @@ export interface UserBadge {
   badge?: Badge;
 }
 
-// --- Daily Activity ---
-
-export interface DailyActivity {
-  id: string;
-  userId: string;
-  activityDate: string;
-  pointsEarned: number;
-  lessonsCompleted: number;
-}
-
 // --- Gamification Constants ---
 
 export const POINTS = {
   LESSON_COMPLETE: 10,
   CORRECT_ANSWER: 5,
   CHALLENGE_COMPLETE: 10,
-  DAILY_LEARNING: 5,
 } as const;
-
-// --- Onboarding ---
-
-export interface OnboardingData {
-  name: string;
-  age: number;
-  avatar: string;
-  interests: string[];
-}
 
 // --- Demo State ---
 
@@ -152,7 +132,6 @@ export interface DemoState {
   lessonProgress: Record<string, LessonProgress>;
   challengeProgress: Record<string, ChallengeProgress>;
   earnedBadges: UserBadge[];
-  dailyActivity: DailyActivity[];
   /** Lessons written in the Studio. Optional so demo state saved before the Studio existed still loads. */
   authored?: AuthoredLesson[];
   /** Local usage log for Studio Insights. Never holds reflection text, only whether one was written. */
@@ -174,51 +153,17 @@ export interface AuthoredLesson {
   scenario: Scenario;
 }
 
-// --- Admin ---
-
-export interface LessonFormData {
-  title: string;
-  slug: string;
-  categoryId: string;
-  description: string;
-  ageMin: number;
-  ageMax: number;
-  durationMinutes: number;
-  thumbnailUrl: string;
-  mediaType: MediaType;
-  mediaUrl: string;
-  sourceName: string;
-  sourceUrl: string;
-  content: string;
-  challenge: string;
-  points: number;
-  badgeId: string;
-  published: boolean;
-  questions: QuestionFormData[];
-}
-
-export interface QuestionFormData {
-  questionText: string;
-  explanation: string;
-  options: QuestionOptionFormData[];
-}
-
-export interface QuestionOptionFormData {
-  optionText: string;
-  isCorrect: boolean;
-}
-
 // --- Avatars ---
 
 export const AVATARS = [
-  { id: "explorer", label: "Explorer", emoji: "🧭" },
-  { id: "star", label: "Star", emoji: "⭐" },
-  { id: "rocket", label: "Rocket", emoji: "🚀" },
-  { id: "flower", label: "Flower", emoji: "🌸" },
-  { id: "lightning", label: "Lightning", emoji: "⚡" },
-  { id: "sun", label: "Sunshine", emoji: "☀️" },
-  { id: "tree", label: "Tree", emoji: "🌳" },
-  { id: "butterfly", label: "Butterfly", emoji: "🦋" },
+  { id: "explorer", label: "Explorer" },
+  { id: "star", label: "Star" },
+  { id: "rocket", label: "Rocket" },
+  { id: "flower", label: "Flower" },
+  { id: "lightning", label: "Lightning" },
+  { id: "sun", label: "Sunshine" },
+  { id: "tree", label: "Tree" },
+  { id: "butterfly", label: "Butterfly" },
 ] as const;
 
 export type AvatarId = (typeof AVATARS)[number]["id"];

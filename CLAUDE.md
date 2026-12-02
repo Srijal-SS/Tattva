@@ -19,7 +19,7 @@ Child = user. Parent = (hypothesised) paying customer. We teach *how to reason*,
 - `app/page.tsx` landing · `app/login`, `app/signup`, `app/reset-password`, `app/onboarding`, `app/auth/callback`
 - `app/(app)/` signed-in shell: `learn`, `explore`, `lesson/[id]`, `challenges`, `progress`, `profile`, `parents`
 - `app/admin/` Studio (admin role when signed in, open in demo): lesson list; `app/admin/write` scenario editor (`lib/studio.ts`); `app/admin/insights` usage (`lib/insights.ts`)
-- `lib/data/seed-*.ts` seed content · `types/index.ts` all shared types · `lib/audio.ts` UI sounds · `lib/utils.ts` `cn`, ids, slugs
+- `lib/data/seed-*.ts` seed content · `types/index.ts` all shared types · `lib/audio.ts` UI sounds · `lib/utils.ts` `cn`
 
 ## Commands
 ```bash
@@ -39,5 +39,5 @@ npm run lint
 - Respect `prefers-reduced-motion` and keyboard access on every interactive piece.
 - Don't add a dependency for something a few lines can do; check SKILLS.md before adding a library.
 - Log usage with `useDemo().track(...)`. Never put reflection text or other child-written words in an event.
-- Keep demo mode working. Supabase comes later behind the same context API.
+- Keep demo mode working when unauthenticated; signed-in users persist to Supabase behind the same context API.
 - Read lessons and scenarios from `useDemo()` (seed + Studio-written), not straight from `lib/data/seed-*`. Only the landing page uses the seed files directly.
