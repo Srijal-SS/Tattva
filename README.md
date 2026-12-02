@@ -1,8 +1,8 @@
 # Tattva
 
-A scenario-first learning layer beyond academics for Indian children aged **10–14**: Values, Culture, Civic Sense, and Life Skills.
+A scenario-first learning layer beyond academics for Indian children aged **10–14**, covering **Values**, **Culture**, **Civic Sense**, and **Life Skills**.
 
-Children meet a real everyday situation, make a choice, see who it affects, compare perspectives, discover the principle (plus curated resources and sources), write a private on-device reflection, and take on a real-world challenge.
+Children meet a real everyday situation, make a choice, see who it affects, compare perspectives, discover the principle (with cited sources and optional curated resources), write a private on-device reflection, and take on a real-world challenge.
 
 ## Stack
 
@@ -30,11 +30,3 @@ npm run dev     # Start local dev server
 npm run lint    # Run ESLint
 npm run build   # Build production bundle
 ```
-
-## Documentation
-
-- [CLAUDE.md](CLAUDE.md) & [AGENTS.md](AGENTS.md) — project conventions and agent notes
-- [PRODUCT.md](PRODUCT.md) — audience, principles, and privacy commitments
-- [DESIGN.md](DESIGN.md) — "illustrated field journal" visual and motion system
-- [FEATURES.md](FEATURES.md) — MVP scope and feature status
-- [SKILLS.md](SKILLS.md) — content sourcing, scenario authoring, and library rules
