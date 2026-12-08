@@ -47,7 +47,7 @@ export const emptyDraft = (categoryId: string): Draft => ({
   videoTitle: "",
   videoUrl: "",
   videoSource: "",
-  videoAgeNote: "Ages 10–14",
+  videoAgeNote: "Ages 6–10",
   videoWhy: "",
 });
 
@@ -71,7 +71,7 @@ export const draftFrom = ({ lesson, scenario }: AuthoredLesson): Draft => ({
   videoTitle: scenario.video?.title ?? "",
   videoUrl: scenario.video?.url ?? "",
   videoSource: scenario.video?.source ?? "",
-  videoAgeNote: scenario.video?.ageNote ?? "Ages 10–14",
+  videoAgeNote: scenario.video?.ageNote ?? "Ages 6–10",
   videoWhy: scenario.video?.why ?? "",
 });
 
@@ -140,7 +140,7 @@ export function toAuthored(d: Draft, id: string, published: boolean): AuthoredLe
           title: trim(d.videoTitle),
           url: trim(d.videoUrl),
           source: trim(d.videoSource),
-          ageNote: trim(d.videoAgeNote) || "Ages 10–14",
+          ageNote: trim(d.videoAgeNote) || "Ages 6–10",
           ...(filled(d.videoWhy) && { why: trim(d.videoWhy) }),
         },
       }),
@@ -153,8 +153,8 @@ export function toAuthored(d: Draft, id: string, published: boolean): AuthoredLe
       title: trim(d.title),
       slug: trim(d.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
       description: trim(d.description),
-      ageMin: 10,
-      ageMax: 14,
+      ageMin: 6,
+      ageMax: 10,
       durationMinutes: d.minutes,
       mediaType: "text",
       content: "",

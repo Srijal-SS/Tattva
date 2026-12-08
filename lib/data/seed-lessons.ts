@@ -9,8 +9,8 @@ export const lessons: Lesson[] = [
     slug: "why-stand-in-queue",
     description:
       "Learn why standing in a queue is important and how it helps everyone around us.",
-    ageMin: 8,
-    ageMax: 14,
+    ageMin: 6,
+    ageMax: 10,
     durationMinutes: 5,
     mediaType: "text",
     content: `Have you ever been in a crowded place where everyone is pushing to get ahead? It feels chaotic, right?
@@ -128,8 +128,8 @@ export const lessons: Lesson[] = [
     slug: "keeping-public-places-clean",
     description:
       "Understand why it's everyone's responsibility to keep parks, streets, and shared spaces clean.",
-    ageMin: 8,
-    ageMax: 14,
+    ageMin: 6,
+    ageMax: 10,
     durationMinutes: 5,
     mediaType: "text",
     content: `Imagine you go to a beautiful park. But when you arrive, there's trash everywhere — plastic bottles, wrappers, and food leftovers. Would you want to sit there?
@@ -210,8 +210,8 @@ export const lessons: Lesson[] = [
     slug: "save-water-every-drop",
     description:
       "Learn why fresh water is precious and simple ways you can save it every day.",
-    ageMin: 8,
-    ageMax: 14,
+    ageMin: 6,
+    ageMax: 10,
     durationMinutes: 5,
     mediaType: "text",
     content: `Did you know that even though 70% of Earth is covered in water, only about **3% is fresh water**? And most of that is locked in glaciers!
@@ -331,8 +331,8 @@ export const lessons: Lesson[] = [
     slug: "right-way-to-use-dustbin",
     description:
       "Understand waste segregation and why separating dry, wet, and hazardous waste matters.",
-    ageMin: 8,
-    ageMax: 14,
+    ageMin: 6,
+    ageMax: 10,
     durationMinutes: 5,
     mediaType: "text",
     content: `Most people think using a dustbin is simple — just throw everything in, right? But there's actually a smart way to throw away waste!
@@ -421,8 +421,8 @@ export const lessons: Lesson[] = [
     slug: "what-to-do-if-lost",
     description:
       "Learn the right steps to stay safe and find help if you ever get separated from your family.",
-    ageMin: 8,
-    ageMax: 14,
+    ageMin: 6,
+    ageMax: 10,
     durationMinutes: 5,
     mediaType: "text",
     content: `Getting separated from your family in a crowded place can be scary. But if you know what to do, you can stay safe and get help quickly.
@@ -550,8 +550,8 @@ Even if someone offers to help you find your parents, **never leave the area wit
     slug: "responsible-on-the-road",
     description:
       "Learn essential road safety rules every child should know — as a pedestrian, cyclist, or passenger.",
-    ageMin: 8,
-    ageMax: 14,
+    ageMin: 6,
+    ageMax: 10,
     durationMinutes: 5,
     mediaType: "text",
     content: `Roads can be busy and dangerous if we're not careful. Whether you're walking, cycling, or in a car, knowing road safety rules can save lives.
@@ -641,8 +641,8 @@ Even if someone offers to help you find your parents, **never leave the area wit
     slug: "think-before-you-share",
     description:
       "Learn what's safe to share online and what should stay private. Your digital footprint matters!",
-    ageMin: 8,
-    ageMax: 14,
+    ageMin: 6,
+    ageMax: 10,
     durationMinutes: 5,
     mediaType: "text",
     content: `The internet is an amazing place to learn, create, and connect. But everything you post online leaves a **digital footprint** — and it can stay there forever.
@@ -773,8 +773,8 @@ If the answer to most of these is YES, it's probably okay to share!
     slug: "needs-vs-wants",
     description:
       "Learn the difference between what you need and what you want — the first step to smart spending.",
-    ageMin: 8,
-    ageMax: 14,
+    ageMin: 6,
+    ageMax: 10,
     durationMinutes: 5,
     mediaType: "text",
     content: `Have you ever wanted something really badly — a new game, a cool pair of shoes, or the latest gadget? We all have! But here's an important question:
@@ -872,8 +872,8 @@ Understanding needs vs. wants helps you:
     slug: "handling-disagreements",
     description:
       "Everyone disagrees sometimes. Learn healthy ways to handle conflicts without hurting feelings.",
-    ageMin: 8,
-    ageMax: 14,
+    ageMin: 6,
+    ageMax: 10,
     durationMinutes: 5,
     mediaType: "text",
     content: `Disagreements happen — with friends, siblings, classmates, and even parents. That's completely normal! What matters is **how** you handle them.
@@ -960,8 +960,8 @@ Try: "I feel upset when my things are taken without asking."
     slug: "helping-someone-in-need",
     description:
       "Learn how to safely and kindly help people around you — from friends to strangers.",
-    ageMin: 8,
-    ageMax: 14,
+    ageMin: 6,
+    ageMax: 10,
     durationMinutes: 5,
     mediaType: "text",
     content: `Being helpful is one of the most beautiful qualities a person can have. But knowing **how** to help and **when** to help is just as important.
@@ -1048,8 +1048,8 @@ Treat others the way you'd want to be treated. If you were struggling, wouldn't 
     title: "Many Languages, One Classroom",
     slug: "many-languages-one-classroom",
     description: "India speaks in hundreds of languages. What happens when a classmate's sounds different from yours?",
-    ageMin: 10,
-    ageMax: 14,
+    ageMin: 6,
+    ageMax: 10,
     durationMinutes: 6,
     mediaType: "text",
     sourceName: "Constitution of India, Eighth Schedule",
@@ -1074,8 +1074,8 @@ Everyone learns a new language through the sounds of the one they already know. 
     title: "A Festival That Isn't Yours (Yet)",
     slug: "a-festival-that-isnt-yours",
     description: "Your neighbour invites you to their Onam lunch. You've never been to one. What do you do?",
-    ageMin: 10,
-    ageMax: 14,
+    ageMin: 6,
+    ageMax: 10,
     durationMinutes: 6,
     mediaType: "text",
     sourceName: "Kerala Tourism: Onam",
@@ -1101,8 +1101,8 @@ Some things about a festival are facts (when it falls), some are traditions (wha
     title: "One Season, Many Harvests",
     slug: "one-season-many-harvests",
     description: "In January, India celebrates the harvest under a dozen names. Does calling them all the same thing miss what matters?",
-    ageMin: 10,
-    ageMax: 14,
+    ageMin: 6,
+    ageMax: 10,
     durationMinutes: 6,
     mediaType: "text",
     sourceName: "Utsav — Ministry of Tourism, Government of India",

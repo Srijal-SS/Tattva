@@ -34,11 +34,11 @@ export function HeroTicket() {
           <span className="block sm:translate-x-[6%]">not just what to know</span>
         </h1>
         <p className="mx-auto mt-8 max-w-[36rem] text-lg leading-relaxed">
-          Tattva gives children aged 10 to 14 real situations to think through: values, culture, civic sense and life
+          Tattva gives children aged 6 to 10 real situations to think through: values, culture, civic sense and life
           skills, five minutes at a time.
         </p>
         <p className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[15px] font-semibold text-text-secondary">
-          <span>Ages 10 to 14</span>
+          <span>Ages 6 to 10</span>
           <Diamond />
           <span>Five-minute scenarios</span>
           <Diamond />

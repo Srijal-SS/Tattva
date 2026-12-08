@@ -128,16 +128,16 @@ function OnboardingForm() {
                 <input
                   id="age"
                   type="range"
-                  min={10}
-                  max={14}
+                  min={6}
+                  max={10}
                   autoFocus={Boolean(!state.profile.onboardingComplete && state.profile.name.trim())}
                   value={age}
                   onChange={(e) => setAge(Number(e.target.value))}
                   className="mt-3 w-full accent-primary"
                 />
                 <div className="mt-1 flex justify-between text-sm text-text-tertiary" aria-hidden>
+                  <span>6</span>
                   <span>10</span>
-                  <span>14</span>
                 </div>
               </>
             )}

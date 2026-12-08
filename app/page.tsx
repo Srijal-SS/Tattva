@@ -23,7 +23,7 @@ const menu: { theme: string; ids: string[] }[] = [
 ];
 
 const facts = [
-  { big: "10 to 14", note: "Old enough to argue, young enough to change their mind" },
+  { big: "6 to 10", note: "Old enough to argue, young enough to change their mind" },
   { big: "5 minutes", note: "One situation, start to finish, between homework and dinner" },
   { big: "4 themes", note: "Values, culture, civic sense and life skills" },
   { big: "No ads", note: "And no leaderboards ranking children against each other" },
@@ -263,7 +263,7 @@ export default function LandingPage() {
                   </p>
                 </div>
                 <p className="mt-9 font-display text-[22px] italic">The Tattva team</p>
-                <p className="text-base text-text-secondary">Made in India, for children aged 10 to 14</p>
+                <p className="text-base text-text-secondary">Made in India, for children aged 6 to 10</p>
               </div>
               <div aria-hidden className="mx-4 border-t-[6px] border-dotted border-line" />
               <div className="flex flex-col items-center justify-between gap-4 bg-surface px-6 py-5 sm:flex-row sm:px-[60px]">

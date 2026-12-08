@@ -310,7 +310,7 @@ function Editor({ initial }: { initial: Draft }) {
                   <input className={input} placeholder="e.g. Kids Pharmer" value={d.videoSource} onChange={(e) => set("videoSource", e.target.value)} />
                 </Field>
                 <Field label="Age fit note">
-                  <input className={input} placeholder="Ages 10–14" value={d.videoAgeNote} onChange={(e) => set("videoAgeNote", e.target.value)} />
+                  <input className={input} placeholder="Ages 6–10" value={d.videoAgeNote} onChange={(e) => set("videoAgeNote", e.target.value)} />
                 </Field>
               </div>
               <Field label="Why it fits (one line)">
